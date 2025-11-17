@@ -15,16 +15,17 @@ class MaxSim(_BaseMetric):
         """
         Calculates maximum similarity between any gt_ids and any tracker_ids for one sequence.
         """
+
+        # Initialise results
+        res = {}
+        for field in self.fields:
+            res[field] = 0.0
            
         # Return result quickly if tracker or gt sequence is empty
         if data['num_tracker_dets'] == 0 or data['num_gt_dets'] == 0:
             res['maximum_similarity_accross_ids'] = 0.0 # No detections to compare
             return res
 
-        # Initialise results
-        res = {}
-        for field in self.fields:
-            res[field] = 0.0
 
         for t, (tracker_ids_t, gt_ids_t, similarity_scores_t) in enumerate(zip(data['tracker_ids'], data['gt_ids'], data['similarity_scores'])):
             if len(tracker_ids_t)==0 or len(gt_ids_t)==0:
